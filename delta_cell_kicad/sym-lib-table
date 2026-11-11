@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "delta_cell")(type "KiCad")(uri "${KIPRJMOD}/delta_cell.kicad_sym")(options "")(descr "Delta cell modules"))
+)

@@ -1,0 +1,11 @@
+# version 1. /motion/set_mode. NOT a safety function: the e-stop is hardware (Tech Sheet 12.2) and works
+# whatever this service does.
+uint8 MODE_RUN=0
+uint8 MODE_PAUSE=1          # finish the current pick, then hold
+uint8 MODE_STOP=2           # controlled stop now, queue dropped
+uint8 MODE_HOME=3           # move to the home pose (needs no latched fault)
+uint8 MODE_RESET_FAULT=4    # clear a latched STOP fault (cause must be gone); the cell stays stopped
+uint8 mode                  # [-] MODE_* above
+---
+bool ok
+string message

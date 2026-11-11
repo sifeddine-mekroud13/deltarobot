@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>delta_perception_sim</name>
+  <version>1.0.0</version>
+  <description>perception for the sim: truth and classic (OpenCV) modes, ROS-free library + the perception node.</description>
+  <maintainer email="sifeddinemekroud13@gmail.com">delta cell team</maintainer>
+  <license>Proprietary</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>delta_interfaces</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

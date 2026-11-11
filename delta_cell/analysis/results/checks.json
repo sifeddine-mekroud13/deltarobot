@@ -1,0 +1,210 @@
+{
+ "geometry": {
+  "R": 0.11,
+  "L1": 0.17,
+  "L2": 0.26,
+  "kappa_max": 1.624059490452241,
+  "kappa_mean": 1.4107203035359284,
+  "sigma_min": 0.10148129803886001,
+  "sigma_max": 0.20489979399762726,
+  "cone_deg": 27.486426250381285,
+  "th_min": -16.82822665719896,
+  "th_max": 73.48272592777296,
+  "z_top": -0.17999999999999997
+ },
+ "N": 5,
+ "Vbus": 24.0,
+ "a50": {
+  "N": 5,
+  "Vbus": 24.0,
+  "a_max": 50.0,
+  "T_move": 0.157910818230583,
+  "peak_util": 0.3571922086189251,
+  "i_peak": 14.287688344757003,
+  "i_rms": 5.652135014051538,
+  "n_peak_rpm": 697.0056098852999,
+  "n_free_rpm": 6177.6,
+  "tau_joint_peak": 1.0950652990580694,
+  "rod_F_comp": 4.626201434167236,
+  "rod_F_tens": -5.279547782950183,
+  "cycle_s": 0.395821636461166,
+  "picks_per_min": 151.583426657594,
+  "belt_F_peak": 30.57999198863947,
+  "belt_T_work": 100.98425196850394,
+  "r_big_mm": 35.80986219567645,
+  "v_peak_ms": 2.0779133670301704,
+  "P_elec_peak_total_W": 32.16460752009417,
+  "P_regen_peak_total_W": -10.557718966767911,
+  "P_copper_rms_per_motor_W": 1.7730379770472393,
+  "E_regen_per_move_J": 0.21689106528522267,
+  "structure": {
+   "buckling_load_N": 521.7402326011988,
+   "rod_tube_comp_N": 2.313100717083618,
+   "buckling_SF": 225.55880457251098,
+   "rod_tube_tension_N": 2.6397738914750914,
+   "spring_preload_min_N": 5.279547782950183,
+   "upper_arm_tip_defl_mm_bound": 0.2053712312296829
+  }
+ },
+ "a100": {
+  "N": 5,
+  "Vbus": 24.0,
+  "a_max": 100.0,
+  "T_move": 0.11165981039356153,
+  "peak_util": 0.7439876491983481,
+  "i_peak": 29.759505967933926,
+  "i_rms": 10.722678664862993,
+  "n_peak_rpm": 985.7147865499221,
+  "n_free_rpm": 6177.6,
+  "tau_joint_peak": 2.0608746768656068,
+  "rod_F_comp": 10.11672362052306,
+  "rod_F_tens": -9.95185203678713,
+  "cycle_s": 0.30331962078712305,
+  "picks_per_min": 197.81114009142664,
+  "belt_F_peak": 57.55047773164648,
+  "belt_T_work": 100.98425196850394,
+  "r_big_mm": 35.80986219567645,
+  "v_peak_ms": 2.9386132650904075,
+  "P_elec_peak_total_W": 105.59642574082555,
+  "P_regen_peak_total_W": -23.795084010440803,
+  "P_copper_rms_per_motor_W": 6.381158995119895,
+  "E_regen_per_move_J": 0.24065924079163276,
+  "structure": {
+   "buckling_load_N": 521.7402326011988,
+   "rod_tube_comp_N": 5.05836181026153,
+   "buckling_SF": 103.1441111117798,
+   "rod_tube_tension_N": 4.975926018393565,
+   "spring_preload_min_N": 9.95185203678713,
+   "upper_arm_tip_defl_mm_bound": 0.449112304235676
+  }
+ },
+ "belt": {
+  "J_load": [
+   0.0031173658682314698,
+   0.0031173658682314975,
+   0.0031173658682314698
+  ],
+  "J_rotor_reflected": 0.0017533476147872486,
+  "inertia_ratio": 1.7779508421150934,
+  "N_inertia_match": 6.666991154402211,
+  "k_theta": 1732.421485169122,
+  "f_belt_Hz": 197.74945822828224
+ },
+ "sensitivity": [
+  {
+   "case": "nominal",
+   "a": 50.0,
+   "peak_util": 0.3571922086189251,
+   "i_peak": 14.287688344757003,
+   "i_rms": 5.652135014051538
+  },
+  {
+   "case": "nominal",
+   "a": 100.0,
+   "peak_util": 0.7439876491983481,
+   "i_peak": 29.759505967933926,
+   "i_rms": 10.722678664862993
+  },
+  {
+   "case": "rotor inertia -40%",
+   "a": 50.0,
+   "peak_util": 0.29132197782979263,
+   "i_peak": 11.652879113191705,
+   "i_rms": 4.830455676405726
+  },
+  {
+   "case": "rotor inertia -40%",
+   "a": 100.0,
+   "peak_util": 0.6029922941721215,
+   "i_peak": 24.11969176688486,
+   "i_rms": 9.082654871805309
+  },
+  {
+   "case": "rotor inertia +40%",
+   "a": 50.0,
+   "peak_util": 0.4276898861320384,
+   "i_peak": 17.107595445281536,
+   "i_rms": 6.493637247824129
+  },
+  {
+   "case": "rotor inertia +40%",
+   "a": 100.0,
+   "peak_util": 0.8850037683601776,
+   "i_peak": 35.4001507344071,
+   "i_rms": 12.377209267028812
+  },
+  {
+   "case": "all masses +30%",
+   "a": 50.0,
+   "peak_util": 0.40265583345470757,
+   "i_peak": 16.1062333381883,
+   "i_rms": 6.563427734726045
+  },
+  {
+   "case": "all masses +30%",
+   "a": 100.0,
+   "peak_util": 0.8442613785077187,
+   "i_peak": 33.77045514030874,
+   "i_rms": 12.41506050407275
+  },
+  {
+   "case": "payload 50 g",
+   "a": 50.0,
+   "peak_util": 0.38740528120673967,
+   "i_peak": 15.496211248269587,
+   "i_rms": 6.370807228823271
+  },
+  {
+   "case": "payload 50 g",
+   "a": 100.0,
+   "peak_util": 0.811559928336222,
+   "i_peak": 32.46239713344888,
+   "i_rms": 12.055483195784714
+  },
+  {
+   "case": "worst: +40% rotor, +30% mass, 50 g",
+   "a": 50.0,
+   "peak_util": 0.5033665835556355,
+   "i_peak": 20.134663342225416,
+   "i_rms": 8.113426700538007
+  },
+  {
+   "case": "worst: +40% rotor, +30% mass, 50 g",
+   "a": 100.0,
+   "peak_util": 1.0528290126718192,
+   "i_peak": 42.11316050687277,
+   "i_rms": 15.39128096532521
+  }
+ ],
+ "accuracy": {
+  "items": {
+   "motor encoder (0.5 deg motor side / N, worst Jacobian gain)": 0.357617604191671,
+   "upper-arm bending at target accel (bound)": 0.2053712312296829,
+   "kinematic parameter error after calibration": 0.3,
+   "dynamic tracking error at contact (to be measured)": 0.5,
+   "camera calibration (planar homography)": 0.5,
+   "pixel quantisation (0.16 mm/px, 1 px)": 0.16,
+   "timestamp uncertainty 0.5 ms x belt 0.133 m/s": 0.0665,
+   "belt encoder resolution (2400 counts, 30 mm roller)": 0.039269908169872414
+  },
+  "rss_mm": 0.8897370786542823,
+  "capture_tolerance_mm": 3.0,
+  "margin": 3.371782599571401
+ },
+ "can_load_fraction": {
+  "nominal": 0.6644,
+  "worst_case_stuffing": 0.7425,
+  "frames_per_s": 5500.0,
+  "vel_ff_note": "Vel_FF is int16 at 0.001 rev/s by default (max 32.8 rev/s); motor peaks at 16.4 rev/s: default scale is enough"
+ },
+ "vision": {
+  "camera_height_mm": 142.81480067421148,
+  "mm_per_px": 0.15625,
+  "view_across_mm": 125.0,
+  "belt_speed_ms": 0.13333333333333333,
+  "blur_px_at_1ms": 0.8533333333333333,
+  "mm_per_frame_120fps": 1.1111111111111112,
+  "frames_in_view": 180.0,
+  "object_travel_during_move_mm": 21.054775764077732
+ }
+}

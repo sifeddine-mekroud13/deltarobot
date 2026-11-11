@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>delta_motion</name>
+  <version>1.0.0</version>
+  <description>motion node: decisions to robot frame, pick order, move and valve commands (core/planner.hpp).</description>
+  <maintainer email="sifeddinemekroud13@gmail.com">delta cell team</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>delta_interfaces</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

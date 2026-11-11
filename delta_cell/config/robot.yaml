@@ -1,0 +1,132 @@
+# Single source of truth for the delta cell. Units: SI (m, kg, s, rad) unless the key says otherwise.
+# Read by: sim/build_model.py, sim/validate.py, the C++ core tests, and the ROS 2 nodes.
+# Every value cites its section in "Delta Cell: Robotics Technical Sheet". Replace estimates
+# with measurements (Section 16) and rerun sim/validate.py after every change.
+
+geometry:                 # Section 3
+  R: 0.110                # base joint radius
+  r: 0.030                # platform joint radius
+  L1: 0.170               # arm axis to elbow ball-pair axis
+  L2: 0.260               # lower rod, ball centre to ball centre
+  w: 0.040                # parallelogram width (ball spacing), same at elbow and platform
+  phi_deg: [0.0, 120.0, 240.0]   # arm azimuths from +x (belt flow)
+  theta_min_deg: -25.0    # hard stops
+  theta_max_deg: 80.0
+  tcp_offset: 0.035       # suction cup tip below the platform ball plane
+
+masses:                   # Section 5, iteration 2 (8 mm ball studs). Replace with CAD values (18.7).
+  ball_stud: 0.0027       # each, 18 per robot
+  rod_single: 0.0089      # one 6x4 rod with 2 cups
+  springs_per_arm: 0.0016 # 2 springs per arm
+  upper_tube: 0.0069      # 12x10 tube, exposed length
+  elbow_block: 0.010      # without balls
+  platform_body: 0.0392   # plate 20 g + cup and fitting 12 g + sensor 4 g + tube 3 g (balls added by the code)
+  payload_design: 0.020   # sizing payload; real caps 0.002 to 0.006
+  I_hub: 4.2e-6           # kg m^2, hub + shaft + collars + magnet, on the joint axis
+  I_pulley_big: 2.3e-5    # kg m^2, printed 120T pulley
+  J_rotor: 8.2e-6         # kg m^2, 17HS19-2004S1 datasheet
+
+drive:                    # Section 7
+  ratio: 6.0              # GT2 20T -> 120T
+  belt_efficiency: 0.95
+  joint_friction: 0.03    # Nm, estimate, measure (16)
+  vbus: 24.0
+  motor:                  # 17HS19-2004S1 + TMC2209 at 1.5 A RMS
+    holding_torque: 0.59
+    rated_current: 2.0
+    phase_resistance: 1.6
+    phase_inductance: 0.0030
+    pole_pairs: 50
+    drive_current_rms: 1.4    # A RMS. Was 1.5 (Tech Sheet 7.2); team, M3 follow-up: a StepStick TMC2209 is not
+                              # reliable above about 1.4 A RMS without active cooling
+    viscous_damping: 1.0e-3   # Nm s/rad at the motor shaft. Added M2, ESTIMATE (typical NEMA 17 model
+                              # value; a current-mode chopper leaves little back-EMF damping). Identify
+                              # from the ringing in the frame and platform mode test (16).
+  pullout_margin: 0.5     # motor torque <= margin * pull-out torque
+  microsteps: 16
+  microplyer: true        # TMC2209 interpolates each 1/16 step to 1/256 (CHOPCONF.intpol, on by default).
+                          # Added M2, modelled as the driver default. With the MCU's evenly spaced step
+                          # pulses it changes the ringing little in the sim (results/m2/REPORT.md).
+  steps_per_rev: 200
+  belt:                   # GT2 10 mm arm stage as a series spring, Section 8.1 and 10. Added M2.
+    EA: 52537.0           # N per unit strain: Gates tensile modulus 30,000 lb/in per inch of width, scaled to
+                          # 10 mm (analysis/params.py BELT_EA, fab.cba.mit.edu belt table; HTD-class glass cord).
+                          # With the CAD arm inertia it gives the sheet's 360 Hz belt-arm mode.
+    span: 0.06563         # m, free span from the CAD centre distance 72.94 mm (cad/README.md) and 12.73 / 76.39 mm pitch dia
+    r_arm_pulley: 0.038197  # m, 120T pitch radius (120 x 2 mm / 2 pi)
+                          # stiffness at the arm: k = 2 EA r^2 / span (both strands pretensioned) = 2335 Nm/rad
+
+motion:                   # Section 4
+  a_max: 40.0             # m/s^2 core (50 stretch)
+  lift: 0.025             # gate path lift
+  dwell: 0.040            # s per pick and per place
+  rate_hz: 1000           # MCU trajectory and IK rate
+  following_error_stop_deg: 0.6
+  # ZV input shaper (4.5) on the dominant platform mode. Added M2: identified in the sim by
+  # sim/tools/identify_mode.py (impulse response at the accelerometer site) on the stepper + GT2 belt
+  # model, NO frame compliance (base fixed): 55 to 76 Hz over the workspace. Replace with the ADXL345
+  # measurement on the real cell (10, 16). The shaper is off by default (run option shaper).
+  shaper_f_hz: 65.6
+  shaper_zeta: 0.055
+
+encoder:                  # Section 4.4, 14.1. Added M2
+  type: AS5600            # on each arm shaft (joint side), read every 1 ms
+  counts_per_rev: 4096    # 12 bit
+  noise_lsb_rms: 0.5      # ESTIMATE, measure on the bench (16)
+
+cell:                     # Section 2, robot frame
+  pick_z: -0.240          # platform ball plane at pick and place
+  belt_z: -0.287          # belt surface
+  belt_centre_y: -0.0385
+  belt_width: 0.150
+  belt_speed: 0.0267      # m/s at 60 caps/min
+  belt_x_range: [-0.400, 0.200]   # roller centres
+  lanes_y: [-0.0865, -0.0385, 0.0095]
+  pick_window_x: [-0.080, 0.080]
+  bins_x: [-0.075, -0.025, 0.025, 0.075]
+  bins_y: 0.0865
+  bin_size: 0.046
+  camera_pos: [-0.1925, -0.0385, -0.144]
+  beam_x: -0.280
+  # conveyor_mm_per_step (was 0.00982, rounded) removed M3: the code derives it exactly from cell.conveyor
+  # (pi x roller_diameter / (ratio x steps_per_rev x microsteps) = 0.0098175 mm). Calibrate the roller diameter (16).
+  trigger_every_mm: 40.0
+  # ---- added M3 (sources in the comments) ----
+  conveyor:               # Section 8.2: 4th NEMA 17, GT2 20T -> 60T, drive roller 30 mm
+    ratio: 3.0
+    microsteps: 16
+    steps_per_rev: 200
+    roller_diameter: 0.030          # m -> pi 30 / (3 x 3200) = 0.0098175 mm of belt per microstep
+  belt_rgb: [0.467, 0.467, 0.467]   # mid-grey neutral, L* about 50 (team, M3 follow-up; AI sheet 2.1: unlike every cap colour)
+  beam_height: 0.005      # through-beam 5 mm above the belt (Section 2)
+  belt_clear_mm: 200.0    # MCU keeps triggering until the belt has been clear of the beam for this (AI sheet 2.2)
+  decision_deadline_x: -0.110     # a cap's decision must exist before its centre passes this (AI sheet 1.3, 2.4)
+  caps:                   # AI sheet 2.1 (and team decision, M3)
+    diameter: [0.028, 0.038]
+    height: [0.010, 0.016]
+    mass: [0.002, 0.006]
+    min_gap: 0.010        # between caps side by side and on a lane
+    row_pitch: 0.080      # rows at least 80 mm apart
+  camera:                 # OV9782 colour global shutter, Arducam B0385 class (Tech Sheet E15, AI sheet 2.2)
+    model: OV9782
+    resolution: [1280, 800]         # width (across the belt, y) x height (along the belt, x)
+    view_across: 0.190    # m seen across the belt at the belt plane: 150 mm belt + 20 mm margin each side (team, M3)
+    exposure_ms: 1.0
+  cup:                    # Section 11.1, 11.3
+    diameter: 0.015       # 15 mm bellows cup
+    capture_tolerance: 0.0045       # cup centre within +-4.5 mm of the cap centre seals on the flat top
+    seal_gap: 0.001       # lip within 1 mm above the cap top seals (team, M3)
+    bellows_stroke: 0.008 # ESTIMATE: how far the bellows compresses on a taller cap; measure on the cup
+  vacuum:                 # Section 11.2, 11.3; XGZP6847-class sensor between valve and cup (team, M3)
+    reservoir_kpa: 50.0   # pump vacuum, 50 kPa or better
+    grip_kpa: 30.0        # grip confirmed above this
+    grip_window_ms: 30.0  # ... within this of the valve opening
+    release_kpa: 5.0      # release confirmed below this
+    release_ms: 20.0      # valve off to below release_kpa (Section 16 pass criterion)
+    leak_kpa: 2.0         # ESTIMATE: what the sensor reads with the valve open and no seal
+    dropped_kpa: 20.0     # ESTIMATE: below this after a confirmed grip, with the valve still open = cap lost
+    sensor_noise_kpa: 0.3 # ESTIMATE
+
+sim:
+  timestep: 0.0002        # 5 kHz, needed for stiff loop constraints
+  constraint_solref: [0.0005, 1.0]

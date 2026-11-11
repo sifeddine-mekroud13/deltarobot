@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>delta_bringup</name>
+  <version>1.0.0</version>
+  <description>Launch files of the delta cell (ROS 2 structure doc 5).</description>
+  <maintainer email="sifeddinemekroud13@gmail.com">delta cell team</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>delta_sim</exec_depend>
+  <exec_depend>delta_motion</exec_depend>
+  <exec_depend>delta_perception</exec_depend>
+  <exec_depend>delta_perception_sim</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

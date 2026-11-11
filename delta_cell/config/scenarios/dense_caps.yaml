@@ -1,0 +1,7 @@
+# Up to 3 caps side by side, small gaps: every row has 3 caps at the minimum gap, rows at the minimum pitch
+# (80 mm, AI sheet 2.1). At the default belt speed that is already 60 caps/min, so the belt runs faster:
+# 35 mm/s -> 3 x 35 x 60 / 80 = 78 caps/min.
+belt_speed: 35
+rate: 78
+max_abreast: 3
+min_gap: 10

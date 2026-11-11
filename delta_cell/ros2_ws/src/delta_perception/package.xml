@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>delta_perception</name>
+  <version>0.1.0</version>
+  <description>perception node of the AI team (perception:=model). Placeholder until their model is delivered.</description>
+  <maintainer email="sifeddinemekroud13@gmail.com">AI team</maintainer>
+  <license>Proprietary</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>delta_interfaces</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

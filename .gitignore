@@ -1,0 +1,53 @@
+# Only hand-written project files are pushed. Everything below is created by the scripts or the tools.
+
+# Build outputs (setup.sh, colcon, CMake)
+build/
+install/
+log/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Run outputs (run_demo.sh, the report tools, the tests)
+runs/
+bag/
+*.mcap
+*.pkl
+*.log
+MUJOCO_LOG.TXT
+delta_cell/logs/
+
+# Tool results: only the milestone reports and the plots they link to are kept
+delta_cell/results/*
+!delta_cell/results/m*/
+delta_cell/results/m*/*
+!delta_cell/results/m*/REPORT.md
+!delta_cell/results/m1/cycle.png
+!delta_cell/results/m2/sweep.png
+
+# Archives and the redundant code copy
+*.zip
+delta_cell_code/
+
+# Third-party papers (linked from README.md instead)
+docs/wu2020.pdf
+docs/deltarobotpaper_vibratin.pdf
+
+# KiCad local files and backups
+*.kicad_prl
+*-backups/
+*.bak
+delta_cell_kicad/.history/
+_autosave-*
+~*.lck
+fp-info-cache
+
+# IDE folders
+.vscode/
+.idea/

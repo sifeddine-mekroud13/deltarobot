@@ -1,0 +1,5 @@
+# version 1. /mcu/set_conveyor
+float32 speed             # [m/s] belt speed, 0 = stop
+---
+bool ok
+string message

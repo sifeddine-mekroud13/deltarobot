@@ -1,0 +1,5 @@
+# Perfect perception made worse: delay, noise, wrong colours.
+perception: truth
+latency_ms: 150
+pos_noise_mm: 1.5
+misclass_rate: 0.05

@@ -1,0 +1,9 @@
+# Installed into .venv by setup.sh. The venv sees the system site-packages (rclpy, cv2, cv_bridge
+# from ROS 2 Jazzy), so numpy stays on 1.x: the ROS/OpenCV binaries are built against it.
+mujoco==3.16.0
+numpy>=1.26,<2
+pyyaml>=6.0
+pybind11>=2.11
+matplotlib>=3.6
+pytest>=7.4
+scipy>=1.11

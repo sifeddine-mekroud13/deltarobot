@@ -1,0 +1,57 @@
+# Every run option of ./run_demo.sh (spec: RUNNING_guide.md). Read by sim/delta_sim_py/config.py for --help,
+# parsing and validation; unknown options are an error. Layers, later wins: defaults below (from robot.yaml
+# where noted) < config/scenarios/<scenario>.yaml < key=value on the command line.
+# Fields: default, type, unit, help, and optionally robot (robot.yaml path the default comes from, times
+# scale), choices, min, max.
+# Types: str, int, float, bool (on/off, a bare word = on), choice, speed (number or max), int_list (0,1,2),
+# str_list (a,b,c), range (lo:hi), int_or_none.
+
+Run:
+  scenario:     {default: default, type: str, help: "Preset to start from (config/scenarios/<name>.yaml)"}
+  duration:     {default: 120, type: float, unit: s, min: 0, help: "Simulated seconds to run"}
+  caps:         {default: none, type: int_or_none, min: 1, help: "Stop after this many caps (instead of duration)"}
+  seed:         {default: 0, type: int, help: "Random seed; same seed + same options = same run"}
+  speed:        {default: 1.0, type: speed, unit: x real time, help: "1 = real time, 0.5 = slow motion, max = as fast as possible"}
+  headless:     {default: off, type: bool, help: "No windows"}
+  record:       {default: on, type: bool, help: "Save a rosbag of the run (from Milestone 4)"}
+  log_dir:      {default: runs/, type: str, help: "Where results are saved"}
+Windows:
+  viewer:       {default: on, type: bool, help: "MuJoCo window"}
+  camera_window: {default: on, type: bool, help: "Camera window"}
+  overlay:      {default: on, type: bool, help: "Detections and counters on the camera view"}
+  follow_cam:   {default: off, type: bool, help: "MuJoCo camera follows the platform"}
+Belt and caps:
+  belt_speed:   {default: 26.7, robot: cell.belt_speed, scale: 1000, type: float, unit: mm/s, min: 1, max: 100, help: "Belt speed"}
+  rate:         {default: 60, type: float, unit: caps/min, min: 1, help: "Caps per minute"}
+  lanes:        {default: [0, 1, 2], type: int_list, help: "Lanes used"}
+  max_abreast:  {default: 3, type: int, min: 1, max: 3, help: "Caps side by side"}
+  min_gap:      {default: 10, robot: cell.caps.min_gap, scale: 1000, type: float, unit: mm, min: 0, help: "mm between caps on a lane"}
+  cap_mass:     {default: [2, 6], robot: cell.caps.mass, scale: 1000, type: range, unit: g, min: 0.1, help: "Cap mass range"}
+  colours:      {default: [red, blue, white], type: str_list, help: "The 3 colours, bins 0, 1, 2 (config/colours.yaml)"}
+  off_colour_ratio: {default: 0.05, type: float, min: 0, max: 1, help: "Share of caps in other colours (should go to bin 3)"}
+Perception:
+  perception:   {default: classic, type: choice, choices: [truth, classic, model], help: "truth (perfect), classic (OpenCV), model (AI team)"}
+  latency_ms:   {default: 50, type: float, unit: ms, min: 0, help: "Added delay, truth mode"}
+  pos_noise_mm: {default: 0.5, type: float, unit: mm, min: 0, help: "Position noise, truth mode"}
+  misclass_rate: {default: 0, type: float, min: 0, max: 1, help: "Share of wrong colours, truth mode"}
+  conf_threshold: {default: 0.8, type: float, min: 0, max: 1, help: "Below this, the cap goes to bin 3"}
+  lighting_jitter: {default: 0.1, type: float, min: 0, max: 0.5, help: "Light and colour variation in the images"}
+Motion:
+  a_max:        {default: 40, robot: motion.a_max, scale: 1, type: float, unit: m/s², min: 1, max: 100, help: "Upper limit; each move is lowered to keep the motors within the pull-out margin"}
+  lift:         {default: 25, robot: motion.lift, scale: 1000, type: float, unit: mm, min: 0, help: "Lift height"}
+  dwell:        {default: 40, robot: motion.dwell, scale: 1000, type: float, unit: ms, min: 1, help: "ms at pick and place"}
+  shaper:       {default: off, type: bool, help: "Vibration shaper (off until the real cell's ADXL345 data gives its frequency)"}
+  tracking:     {default: on, type: bool, help: "Match belt speed at the pick"}
+  pick_window:  {default: [-80, 80], robot: cell.pick_window_x, scale: 1000, type: range, unit: mm, help: "Where the robot may pick (robot frame x)"}
+Hardware model:
+  stepper_model: {default: realistic, type: choice, choices: [ideal, realistic], help: "ideal or realistic (can lose steps)"}
+  microsteps:   {default: 16, robot: drive.microsteps, scale: 1, type: int, choices: [8, 16, 32, 64, 128, 256], help: "Driver microstepping"}
+  drive_current: {default: 1.4, robot: drive.motor.drive_current_rms, scale: 1, type: float, unit: A, min: 0.1, max: 1.4, help: "Driver current (RMS); 1.4 A max for a StepStick TMC2209 without active cooling"}
+  following_error_stop: {default: 0.6, robot: motion.following_error_stop_deg, scale: 1, type: float, unit: deg, min: 0.05, help: "Stop if an arm lags more"}
+  vacuum_delay_ms: {default: 30, type: float, unit: ms, min: 1, help: "Valve open to grip"}
+  encoder_noise: {default: on, type: bool, help: "Realistic encoder readings"}
+Faults:
+  drop_frames:  {default: 0, type: float, min: 0, max: 1, help: "Share of camera frames lost"}
+  missed_trigger: {default: 0, type: float, min: 0, max: 1, help: "Share of sensor triggers lost"}
+  cap_slip:     {default: 0, type: float, unit: mm, min: 0, help: "mm, caps moving on the belt after the photo"}
+  grip_fail:    {default: 0, type: float, min: 0, max: 1, help: "Share of picks where the cup doesn't seal"}

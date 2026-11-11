@@ -1,0 +1,405 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "8825d94e-088b-4e20-8f5e-edee1455c248")
+	(paper "A3")
+	(title_block
+		(title "Delta cell wiring, overview")
+		(date "2026-10-29")
+		(rev "A")
+		(company "Delta cell, IBISC M2 project")
+		(comment 1 "Hierarchical schematic: one sub-sheet per function. Nets cross sheets by global labels.")
+		(comment 2 "Generated from the wiring spec; edit freely in KiCad 7 or newer.")
+	)
+	(lib_symbols)
+	(text "SYSTEM"
+		(exclude_from_sim no)
+		(at 25.4 111.76 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "09f99015-2b6e-4ebb-9187-0c8fa1872030")
+	)
+	(text "PC --USB 3--> OV9782 colour camera (not on these sheets)"
+		(exclude_from_sim no)
+		(at 25.4 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e08827e-fd4c-4e80-894e-28783940758f")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "130b4cc4-8d4b-40b9-ae5b-7f669cccf9e2")
+	)
+	(text "+24V_M : 24 V motor bus, cut by the e-stop latch K1"
+		(exclude_from_sim no)
+		(at 25.4 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34a6e241-0b80-4886-b521-ce9d8d31fbba")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "42b7b6a9-04d7-43a4-8ca0-bf16752b94ef")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 17.526 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "538aa008-5931-4b7a-b38f-ea10262acb61")
+	)
+	(text "GND : 0 V, bonded to PE at PS1 only (NT1)"
+		(exclude_from_sim no)
+		(at 25.4 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "67867f7a-a47f-4bc1-a166-0f3b9dce6041")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "72088b06-78af-4bec-805c-c360a5e35db2")
+	)
+	(text "(WeAct BlackPill, StepStick TMC2209, GY-291, AS5600 breakout): check each board before soldering."
+		(exclude_from_sim no)
+		(at 25.4 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c6dc624-9596-4a2d-9067-4f3cc80ee516")
+	)
+	(text "+24V_L : 24 V always on, after F1"
+		(exclude_from_sim no)
+		(at 25.4 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f7c7a6a-c224-4311-8117-6a929b6faf68")
+	)
+	(text "+12V_SW : 12 V for valve and pump, from U2 on +24V_M"
+		(exclude_from_sim no)
+		(at 25.4 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95ec70ff-0955-439b-b392-0090ddba3ed6")
+	)
+	(text "Every module is drawn as its pin header. Module pin numbers follow the common boards"
+		(exclude_from_sim no)
+		(at 25.4 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "96ccb349-ef53-4fe6-a6c7-e0fd5e5f3a91")
+	)
+	(text "+3V3 : from U1, sensors and driver logic"
+		(exclude_from_sim no)
+		(at 25.4 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "980fe4ef-4173-4ad2-b15b-cfc4803f3574")
+	)
+	(text "230 V --> PS1 24 V --> +24V_L (logic, sensors, LEDs) --> K1 --> +24V_M (drivers, 12 V buck, vacuum)"
+		(exclude_from_sim no)
+		(at 25.4 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf9d7665-4a96-460c-a316-2a539c0ce495")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d06eba42-3c15-4c39-9c7b-06b595bb3a6f")
+	)
+	(text "Earth_Protective : PE, frame, base plate, conveyor"
+		(exclude_from_sim no)
+		(at 25.4 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3346a37-87da-46ad-a2fd-969067c46d13")
+	)
+	(text "NET NAMES"
+		(exclude_from_sim no)
+		(at 25.4 142.24 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6a68654-a1d5-4664-a550-08fc36f0264a")
+	)
+	(text "PC (Ubuntu, ROS 2) --USB-C--> U1 BlackPill F411: STEP/DIR x4, one-wire UART, 3 x I2C, SPI, ADC, input capture"
+		(exclude_from_sim no)
+		(at 25.4 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fdf66ed1-6fce-4385-9a2f-3e7fb1701220")
+	)
+	(sheet
+		(at 299.72 50.8)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "73c13ebc-4e3d-48ba-bf52-5b314f0ac01f")
+		(property "Sheetname" "Sensors and input interfaces"
+			(at 299.72 50.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 299.72 86.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "delta_cell_wiring"
+				(path "/8825d94e-088b-4e20-8f5e-edee1455c248"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 50.8)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7a16c3d3-de10-4b3a-b49a-d33a30443b94")
+		(property "Sheetname" "Power entry, safety latch, loads"
+			(at 25.4 50.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 86.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "delta_cell_wiring"
+				(path "/8825d94e-088b-4e20-8f5e-edee1455c248"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 50.8)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bdf9b98e-ff44-4e89-9f71-5bfcee3ccd29")
+		(property "Sheetname" "MCU U1 and net assignment"
+			(at 116.84 50.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 116.84 86.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "delta_cell_wiring"
+				(path "/8825d94e-088b-4e20-8f5e-edee1455c248"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 50.8)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fac0f02c-eaeb-4c64-ab0d-e9158dfef65e")
+		(property "Sheetname" "Stepper drivers and motors"
+			(at 208.28 50.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "drivers.kicad_sch"
+			(at 208.28 86.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "delta_cell_wiring"
+				(path "/8825d94e-088b-4e20-8f5e-edee1455c248"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

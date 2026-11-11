@@ -1,0 +1,5 @@
+# 20 caps/min, 1 lane, perfect perception. First check.
+rate: 20
+lanes: [1]
+max_abreast: 1
+perception: truth

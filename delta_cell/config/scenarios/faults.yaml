@@ -1,0 +1,5 @@
+# Lost frames, lost triggers, slipping caps, failed grips.
+drop_frames: 0.05
+missed_trigger: 0.02
+cap_slip: 1.0
+grip_fail: 0.05

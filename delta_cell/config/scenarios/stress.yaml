@@ -1,0 +1,4 @@
+# 90 caps/min, 50 m/s², realistic motors.
+rate: 90
+a_max: 50
+stepper_model: realistic

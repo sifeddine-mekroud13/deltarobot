@@ -1,0 +1,13 @@
+# Cap colours for the simulation (RGB 0..1 of the cap material, before the per-cap shade jitter).
+# The run option `colours` picks the three classes (bins 0, 1, 2) by name; `off_colour_ratio` of the caps
+# take one of `off_colours` and should end in bin 3. The belt is mid-grey (robot.yaml cell.belt_rgb, L* ~50),
+# different from every cap colour (AI sheet 2.1); black and white caps both stand out from it.
+colours:
+  red:    [0.80, 0.12, 0.10]
+  blue:   [0.12, 0.28, 0.78]
+  white:  [0.92, 0.92, 0.88]
+  yellow: [0.93, 0.80, 0.12]
+  orange: [0.95, 0.48, 0.10]
+  purple: [0.48, 0.18, 0.62]
+  black:  [0.09, 0.09, 0.10]
+off_colours: [yellow, orange, purple, black]
