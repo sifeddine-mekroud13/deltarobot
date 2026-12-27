@@ -5,7 +5,7 @@ colour (red, blue, white; anything else goes to a fourth bin). A camera above th
 running ROS 2 decides where each cap goes and plans the robot's moves, and an STM32 BlackPill
 microcontroller drives the three stepper motors and the vacuum cup in real time.
 
-This is the M2 MMVAI team project at Université d'Évry, in the IBISC laboratory.
+This is the M2 MMVAI team project at Université Paris-Saclay, in the IBISC laboratory.
 
 **Status:** the whole system runs in simulation (MuJoCo physics, the real controller code, ROS 2 nodes) and
 sorts 100 caps out of 100 with perfect perception, 99 out of 100 with our OpenCV stand-in. The CAD, the wiring
